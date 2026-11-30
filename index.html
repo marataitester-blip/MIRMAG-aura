@@ -66,5 +66,14 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
-  </body>
+  <script>
+(function(){
+ const bag='https://winter-gifts-2027-eta.vercel.app/bags/';
+ if(document.referrer.split('/').slice(0,3).join('/')!==new URL(bag).origin && new URLSearchParams(location.search).get('giftEntry')!=='bag') return;
+ const back=document.createElement('a');
+ back.textContent='← В мешок';back.href=bag;
+ back.style.cssText='position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:8px;z-index:9999;padding:7px 12px;border-radius:18px;background:#34251e;color:#ffedc1;font:15px Georgia;text-decoration:none;box-shadow:0 1px 5px #0007';
+ document.body.append(back);
+})();
+</script></body>
 </html>
